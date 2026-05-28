@@ -197,4 +197,4 @@ For more information about the ZOLOZ SDK, refer to the official documentation:
 
 ## License
 
-See [LEGAL.md](./LEGAL.md) for license information.
+See [LICENSE.md](./LICENSE.md) for license information.
