@@ -148,10 +148,19 @@ android {
     }
 }
 
+// Copy resources from shared directory to assets
+task copySharedAssets(type: Copy) {
+    from '../../shared-assets'
+    into 'src/main/assets'
+}
+
+preBuild.dependsOn copySharedAssets
+
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
     implementation project(':react-native-fs')
+    implementation project(':react-native-zolozkit')
 
     implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.0.0")
     implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.0.0'

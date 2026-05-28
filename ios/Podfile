@@ -62,5 +62,21 @@ target 'ZolozRNDemo' do
       :mac_catalyst_enabled => false
     )
     __apply_Xcode_12_5_M1_post_install_workaround(installer)
+
+    # Configure Copy Bundle Resources: add files from shared-assets to app bundle
+    installer.aggregate_targets.each do |aggregate_target|
+      aggregate_target.user_project.native_targets.each do |target|
+        if target.name == 'ZolozRNDemo'
+          # Check if the build phase already exists
+          existing_phase = target.build_phases.find { |phase| phase.respond_to?(:name) && phase.name == 'Copy Shared Assets' }
+          if existing_phase.nil?
+            phase = target.new_shell_script_build_phase('Copy Shared Assets')
+            phase.shell_script = 'cp -r "${SRCROOT}/../shared-assets/" "${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/" 2>/dev/null || true'
+            target.build_phases.move(phase, 0)
+          end
+        end
+      end
+      aggregate_target.user_project.save
+    end
   end
 end
