@@ -68,7 +68,7 @@ implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.0.0'
 
 #### iOS Configuration
 
-1. The Podfile is already configured with the ZOLOZ private spec:
+1. Add ZOLOZ repo address to podfile :
 ```ruby
 source 'https://github.com/zoloz-pte-ltd/zoloz-demo-ios'
 pod 'zolozkit'
@@ -81,10 +81,19 @@ bundle install
 bundle exec pod install
 ```
 
-3. **Xcode 15+ Configuration**: If you encounter linking issues (e.g., duplicate symbols) with Xcode 15+, add the following linker flag:
-   - Open `ZolozRNDemo.xcworkspace` in Xcode
-   - Go to **Target > Build Settings > Other Linker Flags**
-   - Add: `-ld64`
+3. **Set Other Linker Flags**: Open **Target > Build Settings > Other Linker Flags** and add the following:
+
+   - **Standard configuration**:
+     ```
+     -ObjC
+     -Wl,-no_fixup_chains
+     ```
+
+   - **If not using Deeper**:
+     ```
+     -ObjC
+     ```
+
 
 ### Step 3: Configure UI Resources (Optional)
 
