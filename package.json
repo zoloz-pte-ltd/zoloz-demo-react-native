@@ -15,7 +15,7 @@
     "react-native": "^0.72.5",
     "react-native-fs": "^2.20.0",
     "react-native-gradle-plugin": "^0.71.19",
-    "react-native-zolozkit": "2.2.1"
+    "react-native-zolozkit": "2.3.0"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",
